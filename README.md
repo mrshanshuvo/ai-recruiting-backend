@@ -45,9 +45,9 @@ Copy `.env.example` to `.env` and set your `GEMINI_API_KEY`:
 ```bash
 cp .env.example .env
 ```
-Default models configured in `.env.example`:
-- `LLM_MODEL=gemini-3.1-flash-lite` (Fast, optimized for chat streaming and structured JSON extraction under standard API quotas)
-- `LLM_FALLBACK_MODEL=gemini-3.7-flash` (Used for automatic fallback retry if primary encounters 429/503 errors)
+Default models configured in `.env.example` (while `src/config/env.ts` and `docker-compose.yml` default to `gemini-3.1-flash-lite` and `gemini-3.7-flash` when unset):
+- `LLM_MODEL=gemini-flash-lite-latest` (Fast, optimized for chat streaming and structured JSON extraction under standard API quotas)
+- `LLM_FALLBACK_MODEL=gemini-3.1-flash-lite-preview` (Used for automatic fallback retry if primary encounters 429/503 errors)
 
 > **Note on Model Availability**: Google AI Studio provides varying model names across free and paid tiers. If `gemini-3.5-flash-lite` or `gemini-3.7-flash` are not enabled on your specific Google AI project, standard generally available equivalents such as `gemini-1.5-flash` or `gemini-2.0-flash` can be configured in `.env`.
 
@@ -133,14 +133,14 @@ Model inference costs are managed dynamically in `src/config/pricing.config.ts`:
 
 ### What is Done
 - **Autonomous Conversational Agent**: Complete Vercel AI SDK integration streaming tokens via Server-Sent Events (SSE).
-- **8 Pending Action Confirmation Cards**: Human-in-the-loop gates for mutating actions with autosave via `PATCH /api/actions/:id/payload`.
+- **9 Pending Action Types (`ActionType`)**: Human-in-the-loop gates for mutating actions (`CREATE_JOB`, `START_SOURCING`, `BULK_REVIEW`, `SEND_CAMPAIGN`, `SEND_REPLY`, `SEND_BOOKING_LINK`, `UPDATE_STATUS`, `PAUSE_CAMPAIGN`, `RESUME_CAMPAIGN`) with autosave via `PATCH /api/actions/:id/payload`.
 - **Asynchronous BullMQ Pipelines**: 4 dedicated workers for sourcing discovery, candidate scoring, multi-step email outreach sequences, and inbound reply triage.
 - **Strict 12-Stage Pipeline State Machine**: Governed transitions with validation, 422 rejections for illegal jumps, and immutable `ActivityLog` audit records.
 - **Defensive LLM Prompt Engineering**: XML delimiter isolation (`<untrusted_candidate_reply>`, `<untrusted_candidate_profile>`), system instruction boundaries, and `needsReview: true` fallback protocols.
 - **Strictly Grounded Personalization**: Candidate openings in outreach emails derived exclusively from verified stored fields without fabrication.
 - **Full Unsubscribe & Cancellation Protocol**: Automatic cancellation of pending follow-ups with reason tracking (`replied` | `unsubscribed`) and pause/resume lifecycle compliance.
 - **Dynamic Slot Booking Engine**: Generation of 5 business days x 3 UTC slots with cryptographic token validation.
-- **Multi-Container Topology**: Self-contained backend compose (`apps/backend/docker-compose.yml`) running API, workers, MongoDB, and Redis.
+- **Multi-Container Topology**: Self-contained backend compose (`docker-compose.yml` at the repository root) running API, workers, MongoDB, and Redis.
 
 ### What is Mocked
 - **Email Delivery**: Uses Nodemailer Ethereal test account by default (with preview URLs), falling back to console logger if offline, or production SMTP when configured.
