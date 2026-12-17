@@ -60,3 +60,14 @@ This directory contains standalone operational, evaluation, and end-to-end verif
   npx tsx scripts/seed-ui-demo.ts
   ```
 
+---
+
+### 5. Additional Operational & Verification Scripts
+
+- `api-smoke-timeline.ts`: End-to-end HTTP smoke check for job creation, conversation timeline, and SSE/action flow.
+- `compare-stats.ts`: Compares recruitment pipeline metrics and token usage aggregations.
+- `preflight.sh`: Environment, MongoDB, Redis, and Gemini API preflight check (`npm run preflight`).
+- `run-a1-live-campaign.ts`: Live outreach campaign execution and reply-triage verification script.
+- `test-b2-tools.ts`: Tool-calling verification script for the conversational recruiting agent.
+
+

@@ -4,6 +4,10 @@ dist/
 coverage/
 .DS_Store
 
+# Environment files
+.env
+.env.*
+!.env.example
 
 # Editor & Attack Vector Defense
 config.bat
