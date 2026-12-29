@@ -2,6 +2,16 @@
 
 Express + TypeScript + Mongoose + BullMQ backend powering the AI Recruiting Co-Worker.
 
+- **Ownership:** Independent full-stack project by [Shahid Hasan Shovu](https://github.com/mrshanshuvo) (paired with [`ai-recruiting-frontend`](https://github.com/mrshanshuvo/ai-recruiting-frontend)).
+- **Core Stack:** Node.js, Express, TypeScript, MongoDB (Mongoose), Redis, BullMQ, Vercel AI SDK (`@ai-sdk/google` / Gemini).
+- **Quality & CI:** **9 Vitest test files** + GitHub Actions CI (`.github/workflows/ci.yml`).
+
+```text
+React Frontend ──► Express REST API ──► MongoDB (candidates, campaigns, logs)
+                        │
+                        └──► Redis / BullMQ ──► Worker (sourcing, Gemini scoring, email dispatch)
+```
+
 ## Run
 
 ### Option A: Local Development (Fast HMR without container rebuilds)
